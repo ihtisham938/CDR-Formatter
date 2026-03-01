@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* ── Loading bars ─────────────────────────────────────────────────────────── */
+@keyframes barPulse {
+  0%, 100% { transform: scaleY(0.25); opacity: 0.4; }
+  50%       { transform: scaleY(1);    opacity: 1;   }
+}
+
+/* ── Fade up (legacy) ─────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Panel spring-in ──────────────────────────────────────────────────────── */
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ── List / item stagger ──────────────────────────────────────────────────── */
+@keyframes itemIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0);     }
+}
+
+/* ── Stat slide-up ────────────────────────────────────────────────────────── */
+@keyframes statIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Checkmark pop ────────────────────────────────────────────────────────── */
+@keyframes popIn {
+  0%   { transform: scale(0);   opacity: 0; }
+  70%  { transform: scale(1.2);             }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Success shimmer ──────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ── Step active ring pulse ───────────────────────────────────────────────── */
+@keyframes ringPulse {
+  0%   { box-shadow: 0 0 0 0   rgba(52, 211, 153, 0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);   }
+  100% { box-shadow: 0 0 0 0   rgba(52, 211, 153, 0);   }
+}
+
+/* ── Floating orbs ────────────────────────────────────────────────────────── */
+@keyframes floatA {
+  0%, 100% { transform: translate(  0px,   0px) scale(1);    }
+  33%       { transform: translate( 55px, -65px) scale(1.06); }
+  66%       { transform: translate(-40px,  30px) scale(0.93); }
+}
+
+@keyframes floatB {
+  0%, 100% { transform: translate(  0px,   0px) scale(1);   }
+  40%       { transform: translate(-65px,  55px) scale(1.1); }
+  80%       { transform: translate( 45px, -30px) scale(0.9); }
+}
+
+@keyframes floatC {
+  0%, 100% { transform: translate(  0px,  0px) scale(1);    }
+  50%       { transform: translate( 50px, 60px) scale(1.08); }
+}
+
+/* ── Grid dot opacity ─────────────────────────────────────────────────────── */
+@keyframes gridFade {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.4; }
+}
+
+/* ── Download button glow ─────────────────────────────────────────────────── */
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 4px 16px rgba(5, 150, 105, 0.40); }
+  50%       { box-shadow: 0 4px 32px rgba(5, 150, 105, 0.75); }
+}
+
+/* ── Orb glow pulse (for the logo icon) ──────────────────────────────────── */
+@keyframes iconGlow {
+  0%, 100% { box-shadow: 0 0 12px rgba(16, 185, 129, 0.5); }
+  50%       { box-shadow: 0 0 24px rgba(16, 185, 129, 0.9); }
+}
+
+/* ── Upload arrow bounce ──────────────────────────────────────────────────── */
+@keyframes uploadBounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ── Utility classes ──────────────────────────────────────────────────────── */
+.animate-fade-up    { animation: fadeUp    0.35s ease both; }
+.animate-panel-in   { animation: panelIn   0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-pop-in     { animation: popIn     0.4s  cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.animate-item-in    { animation: itemIn    0.35s ease both; }
+.animate-stat-in    { animation: statIn    0.4s  ease both; }
+.animate-ring-pulse { animation: ringPulse 2s    ease-out infinite; }
+.animate-btn-glow   { animation: btnGlow   2.5s  ease-in-out infinite; }
+.animate-icon-glow      { animation: iconGlow     2.5s  ease-in-out infinite; }
+.animate-upload-bounce  { animation: uploadBounce 1.8s  ease-in-out infinite; }
+.animate-shimmer    {
+  background: linear-gradient(90deg, #059669 0%, #34d399 40%, #059669 60%, #059669 100%);
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+}
